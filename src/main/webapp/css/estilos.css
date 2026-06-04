@@ -1,0 +1,255 @@
+@charset "UTF-8";
+
+/* ============================================================
+   PAPELERÍA ONLINE - Hoja de Estilos Principal
+   Práctica 02 - Hojas de Estilo CSS3 + Flexbox
+   Paleta: Azul marino, Amarillo, Blanco, Gris
+   ============================================================ */
+
+/* Variables de color */
+:root {
+    --primary:     #1a3a5c;   /* Azul marino oscuro */
+    --secondary:   #f5a623;   /* Amarillo papelería */
+    --accent:      #2980b9;   /* Azul claro */
+    --light:       #f8f9fa;
+    --dark:        #1e2125;
+    --text-muted:  #6c757d;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #e9ecef;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* ============= MAIN CONTAINER ============= */
+main {
+    max-width: 980px;
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+/* ============= HEADER ============= */
+header {
+    text-align: center;
+    padding: 1.2rem 2rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: #fff;
+}
+
+header h1 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.destacado {
+    font-weight: bold;
+    color: var(--secondary);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* ============= NAV ============= */
+nav {
+    background-color: #fff;
+    border-bottom: 3px solid var(--secondary);
+    padding: 0.5rem 2rem;
+}
+
+nav a {
+    color: var(--primary);
+    text-align: center;
+    padding: 10px 16px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 25px;
+    border-radius: 6px;
+    display: inline-block;
+    transition: all 0.25s;
+}
+
+nav a:hover {
+    background-color: #e8f0fe;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+nav a.active {
+    background-color: var(--primary);
+    color: #fff;
+    border: 1px solid var(--primary);
+}
+
+/* ============= CONTENT / FLEXBOX LAYOUT ============= */
+.content {
+    display: flex;
+    background: #fff;
+    padding: 1.5rem;
+    gap: 1.5rem;
+}
+
+section {
+    flex: 3;
+}
+
+aside {
+    flex: 1;
+    min-width: 200px;
+}
+
+article {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+/* ============= FOOTER ============= */
+footer {
+    text-align: center;
+    padding: 1.2rem;
+    background: var(--dark);
+    color: #fff;
+}
+
+footer ul {
+    padding: 0;
+    margin: 0 0 8px 0;
+}
+
+footer li {
+    list-style: none;
+    display: inline-block;
+    padding: 6px 10px;
+    font: bold 13px verdana;
+}
+
+footer a {
+    color: #adb5bd;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+footer a:hover {
+    color: var(--secondary);
+}
+
+/* ============= CARDS ============= */
+.card {
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+/* ============= MASCOTA VIRTUAL ============= */
+#mascota-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    cursor: pointer;
+    user-select: none;
+}
+
+#mascota {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--secondary), #e67e22);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    transition: transform 0.2s;
+    animation: bounce 2s infinite;
+}
+
+#mascota:hover {
+    transform: scale(1.15);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+}
+
+#mascota-burbuja {
+    display: none;
+    position: absolute;
+    bottom: 90px;
+    right: 0;
+    background: #fff;
+    border: 2px solid var(--secondary);
+    border-radius: 14px 14px 0 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #333;
+    max-width: 200px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    white-space: pre-line;
+}
+
+#mascota-container:hover #mascota-burbuja {
+    display: block;
+}
+
+/* ============= BOTONES ============= */
+.btn-register {
+    background-color: #198754;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    transition: 0.3s;
+    display: inline-block;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-register:hover {
+    background-color: #146c43;
+    color: white;
+    transform: scale(1.02);
+}
+
+/* ============= RESPONSIVE (Práctica 02) ============= */
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    main { padding: 0; }
+    .content { flex-direction: column; }
+    aside { min-width: unset; }
+}
+
+/* ============= AR / 3D SECTION ============= */
+.ar-badge {
+    display: inline-block;
+    background: var(--secondary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* ============= RESULTADO REGISTRO ============= */
+.result-container {
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+}
